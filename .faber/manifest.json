@@ -1,0 +1,33 @@
+{
+  "name": "Extract shells from DWI image (multi-shell, direction subsampling)",
+  "github": "Junebeomstics/app-mrtrix3-extract-shells",
+  "github_branch": "v1.0",
+  "desc": "Extracts one or more b-value shells (optionally with the b=0 volumes) from a DWI and can subsample each shell to N uniformly spread gradient directions, chosen from the acquired ones by minimising the antipodally symmetric electrostatic energy. Extends 'Extract shell from DWI image' (brainlife.app.475).",
+  "tags": ["dwi", "mrtrix3", "preprocessing"],
+  "projects": ["66d8abf1774d6f044dbfe69b"],
+  "config": {
+    "dwi": { "type": "input", "file_id": "dwi", "input_id": "dwi" },
+    "bvecs": { "type": "input", "file_id": "bvecs", "input_id": "dwi" },
+    "bvals": { "type": "input", "file_id": "bvals", "input_id": "dwi" },
+    "shells": {
+      "id": "shells", "type": "string", "placeholder": "1000,2000", "advanced": false, "default": "1000",
+      "desc": "Comma-separated b-values of the shells to keep, e.g. 1000 or 1000,2000. A volume belongs to shell b if its b-value is within 100 s/mm2 of b."
+    },
+    "with_bzero": {
+      "id": "with_bzero", "type": "boolean", "placeholder": "", "advanced": false, "default": true,
+      "desc": "If true (default), keep all b=0 volumes (b <= 50 s/mm2)."
+    },
+    "num_directions": {
+      "id": "num_directions", "type": "number", "placeholder": "0", "advanced": false, "default": 0,
+      "desc": "Number of gradient directions to keep per shell, chosen to be uniformly spread. 0 (default) keeps every direction."
+    }
+  },
+  "inputs": [
+    { "id": "dwi", "datatype": "neuro/dwi", "datatype_tags": [], "optional": false, "multi": false, "advanced": false,
+      "desc": "DWI with bvecs and bvals containing the requested shells." }
+  ],
+  "outputs": [
+    { "id": "dwi", "datatype": "neuro/dwi", "datatype_tags": [], "datatype_tags_pass": "dwi", "archive": true,
+      "desc": "DWI restricted to the requested shells (and b=0 volumes), with matching bvals and bvecs." }
+  ]
+}

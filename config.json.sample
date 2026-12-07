@@ -1,0 +1,8 @@
+{
+    "shells": "1000,2000",
+    "with_bzero": true,
+    "num_directions": 30,
+    "dwi": "/path/to/dwi/dwi.nii.gz",
+    "bvecs": "/path/to/dwi/dwi.bvecs",
+    "bvals": "/path/to/dwi/dwi.bvals"
+}
